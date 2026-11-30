@@ -7,22 +7,30 @@ import tensorflow as tf
 st.set_page_config(page_title="Customer Churn Predictor", page_icon="📉")
 
 
-def set_bg_from_url(image_url: str):
+def set_bg_from_local(image_path: str):
+    with open(image_path, "rb") as f:
+        encoded = base64.b64encode(f.read()).decode()
+    ext = image_path.split(".")[-1].lower()
+    mime = "image/png" if ext == "png" else "image/jpeg"
     st.markdown(
         f"""
         <style>
-        .stApp {{
-            background-image: url("https://unsplash.com/photos/a-large-body-of-water-under-a-cloudy-sky-G9i_plbfDgk");
+        [data-testid="stAppViewContainer"] {{
+            background-image: linear-gradient(rgba(14, 17, 23, 0.78), rgba(14, 17, 23, 0.78)),
+                              url("data:{mime};base64,{encoded}");
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
             background-attachment: fixed;
         }}
+        [data-testid="stHeader"] {{
+            background: rgba(0, 0, 0, 0);
+        }}
         </style>
         """,
         unsafe_allow_html=True,
     )
-
+set_bg_from_local("bg.jpg")
 
 # Optional: Uncomment and paste a direct image URL if you want a background image
 # set_bg_from_url("https://example.com/your-background.jpg")
